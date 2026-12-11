@@ -44,3 +44,36 @@ footer.site span { margin-right: auto; }
   .lead { font-size: 18px; }
 }
 code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+
+/* Finds: the list of featured products and the page of each one */
+.hero.small { padding: 48px 0 36px; }
+.hero.small h1 { font-size: clamp(30px, 5.4vw, 42px); }
+.finds { display: grid; gap: 16px; padding-bottom: 24px; }
+.find { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; scroll-margin-top: 16px; }
+.find.one { grid-template-columns: 240px 1fr; gap: 30px; background: none; border: 0; padding: 40px 0 8px; }
+.find h1 { font-size: clamp(30px, 5vw, 40px); margin-bottom: 8px; }
+.find h2 { font-size: 22px; margin: 0 0 4px; }
+.find h2 a { color: var(--text); text-decoration: none; }
+.find h2 a:hover { text-decoration: underline; }
+.find .when { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+.find .hook { font-weight: 600; margin-bottom: 10px; }
+.find.one .hook { font-size: 20px; color: var(--muted); font-weight: 500; margin-bottom: 20px; }
+.find .about p:not(.hook):not(.when):not(.eyebrow) { color: #c9cddd; font-size: 16px; line-height: 1.6; }
+.poster { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 9 / 16; background: #000; }
+.poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster .play { position: absolute; left: 50%; bottom: 16%; width: 46px; height: 46px; margin: 0 0 0 -23px; border-radius: 50%; background: rgba(11, 11, 18, .78); border: 1px solid rgba(255, 255, 255, .35); }
+.poster .play::after { content: ""; position: absolute; left: 18px; top: 13px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #fff; }
+.poster:hover .play { background: var(--brand); }
+.visit { display: inline-block; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; padding: 9px 16px; border-radius: 9px; margin-top: 4px; overflow-wrap: anywhere; }
+.visit:hover { background: #3a72dc; color: #fff; }
+.find .about p.watch { color: var(--muted); font-size: 14.5px; margin: 0; }
+.watch a { color: var(--muted); margin-left: 10px; }
+.watch a:first-child { margin-left: 4px; }
+.find .about p.note { color: var(--muted); font-size: 14px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+.more { padding: 16px 0 8px; }
+@media (max-width: 560px) {
+  .find { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px; }
+  .find.one { grid-template-columns: 1fr; padding-top: 24px; }
+  .find.one .poster { max-width: 220px; }
+  header.site nav { gap: 14px; font-size: 14px; }
+}
