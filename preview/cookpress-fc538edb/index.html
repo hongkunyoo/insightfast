@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cook Press · a short video by insightfast</title>
+<link rel="icon" href="/icon.svg">
+<style>
+  :root { --bg: #0B0B12; --panel: #14141f; --line: #262638; --text: #f2f3f8; --muted: #9aa0b8; --accent: #AB4F31; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+  header img { width: 28px; height: 28px; }
+  header a { color: inherit; text-decoration: none; font-weight: 650; }
+  h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 26px 0 10px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); max-width: 40em; margin: 0 0 26px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .player { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 18px; border: 1px solid var(--line); display: block; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab { flex: 1; padding: 11px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab:focus-visible, .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .note { color: var(--muted); font-size: 15px; margin: 10px 2px 0; min-height: 1.5em; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  .side section { margin-bottom: 26px; }
+  .side p, .side li { color: #d3d6e4; }
+  .side ul { padding-left: 1.1em; margin: 0; }
+  .side li { margin-bottom: 6px; }
+  .btn { display: inline-block; margin-top: 12px; padding: 11px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; font-weight: 600; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; gap: 26px; } .media { max-width: 400px; margin: 0 auto; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="/icon.svg" alt=""><a href="https://insightfast.io">insightfast</a><span>· preview for Cook Press</span></header>
+  <h1>A short video of Cook Press</h1>
+  <p class="lead">Made for YouTube Shorts, TikTok and Instagram Reels. Two versions of the same video: pick the one you prefer.</p>
+  <div class="wrap">
+    <div class="media">
+      <div class="tabs" role="tablist" aria-label="Version"><button class="tab" role="tab" aria-selected="true" data-key="rachel">With presenter</button><button class="tab" role="tab" aria-selected="false" data-key="daniel">Voice only</button></div>
+      <video class="player" id="player" controls playsinline preload="metadata" poster="https://media.insightfast.io/preview/cookpress-fc538edb/rachel.jpg" src="https://media.insightfast.io/preview/cookpress-fc538edb/rachel.mp4"></video>
+      <p class="note" id="note">Rachel on screen for the first line, her voice throughout. 21 seconds.</p>
+      <a class="btn" id="download" href="https://media.insightfast.io/preview/cookpress-fc538edb/rachel.mp4" download="cookpress-rachel.mp4">Download this version</a>
+    </div>
+    <div class="side">
+      <section>
+        <h2>About this preview</h2>
+        <p>Everything on screen comes from Cook Press’s own public demo and sample pages. The small insightfast.io mark in the corner is the only watermark.</p>
+      </section>
+      <section>
+        <h2>Yours to use</h2>
+        <p>Keep and use this preview as it is, commercially too: on your site, in ads or on your own social accounts.</p>
+      </section>
+      <section>
+        <h2>If you want more</h2>
+        <ul>
+          <li>The clean version without the mark.</li>
+          <li>Posting on the insightfast channels, marked “Sponsored”.</li>
+          <li>Changes to the script, the screens, the voice or the ending.</li>
+          <li>Payment only after the video is finished the way you want it.</li>
+        </ul>
+        <p>Just reply to the email this link came in.</p>
+      </section>
+    </div>
+  </div>
+  <footer>insightfast shows interesting websites in short videos · <a href="https://www.youtube.com/@insightfast-io">YouTube</a> · <a href="https://www.tiktok.com/@insightfast5">TikTok</a> · <a href="https://www.instagram.com/insightfast.io">Instagram</a></footer>
+</main>
+<script>
+  const versions = [{"key":"rachel","note":"Rachel on screen for the first line, her voice throughout.","seconds":21},{"key":"daniel","note":"A male voice, no presenter on screen.","seconds":19}];
+  const media = 'https://media.insightfast.io/preview/cookpress-fc538edb';
+  const player = document.getElementById('player'), note = document.getElementById('note'), dl = document.getElementById('download');
+  for (const tab of document.querySelectorAll('.tab')) tab.addEventListener('click', () => {
+    const v = versions.find((x) => x.key === tab.dataset.key);
+    for (const t of document.querySelectorAll('.tab')) t.setAttribute('aria-selected', String(t === tab));
+    player.poster = media + '/' + v.key + '.jpg'; player.src = media + '/' + v.key + '.mp4'; player.play().catch(() => {});
+    note.textContent = v.note + ' ' + v.seconds + ' seconds.';
+    dl.href = media + '/' + v.key + '.mp4'; dl.download = 'cookpress-' + v.key + '.mp4';
+  });
+</script>
+</body>
+</html>
